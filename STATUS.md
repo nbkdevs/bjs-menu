@@ -258,3 +258,12 @@ Marketplace version check (curl, 11:55 PKT): the gallery API and the public list
 | Sheet row | Platform | URL | Target | Link type | Status |
 |---|---|---|---|---|---|
 | 47 | Peerlist | https://peerlist.io/nbkdevs/project/bjs-meal-builder | Project URL https://bjsmenus.com/ (the "Visit" button links to https://bjsmenus.com/?ref=peerlist&utm_source=peerlist) | Nofollow (rel="noopener noreferrer nofollow ugc", checked with curl) | Live |
+
+## Logged 12 Dec 2026, 12:12 PKT: Launching Next and Indie Hackers
+
+| Sheet row | Platform | URL | Target | Link type | Status |
+|---|---|---|---|---|---|
+| 49 | Launching Next | https://www.launchingnext.com/thanks/?i=199822 (in queue) | https://bjsmenus.com/ | Dofollow (Launching Next says its listings are dofollow) | Pending Review. Submitted free, In Queue, estimated wait 4 months |
+| 48 | Indie Hackers | – | – | Nofollow | Skipped. Blocked: "Add a product" (https://www.indiehackers.com/products/new) returns 404 for every account path |
+
+Indie Hackers is also added to the "Dead & issues" tab (row 9). The placeholder row is kept and marked Skipped, not deleted.
