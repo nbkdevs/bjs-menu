@@ -267,3 +267,16 @@ Marketplace version check (curl, 11:55 PKT): the gallery API and the public list
 | 48 | Indie Hackers | – | – | Nofollow | Skipped. Blocked: "Add a product" (https://www.indiehackers.com/products/new) returns 404 for every account path |
 
 Indie Hackers is also added to the "Dead & issues" tab (row 9). The placeholder row is kept and marked Skipped, not deleted.
+
+## Logged 12 Dec 2026, 12:15 PKT: PitchWall and TinyLaunch
+
+| Sheet / tab | Row | Platform | URL | Target | Link type | Status |
+|---|---|---|---|---|---|---|
+| Softrank | 50 | PitchWall | https://pitchwall.co/product/bjs-meal-builder (not public yet) | https://bjsmenus.com/ | Dofollow (claimed by PitchWall; claimed DR 70, sheet DR kept at 76) | Pending Review. Submitted free, minimum 30-day review queue |
+| Softrank | 51 | TinyLaunch | – | – | – | Skipped (long queue rule) |
+| Remaining plan | 18 | TinyLaunch | – | – | – | Skipped (long queue rule) |
+
+
+## Rule: no long queues (Nazzal, 12 Dec 2026)
+
+Never submit to sites with long review or launch queues (weeks or months), such as Launching Next's free 4-month queue, PitchWall's minimum 30-day review queue, or TinyLaunch scheduled launches. Only use sites where the link goes live right away or within days.
