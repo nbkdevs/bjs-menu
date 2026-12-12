@@ -231,3 +231,15 @@ Live-row audit (32 rows), checked 12 Dec 2026:
 - Edge privacy URL is https://bjsmenus.com/privacy-policy/ (standing rule: Edge only shows the privacy link).
 - Amazon shows only the privacy link. The website field is still not set, and the kit sets it to the homepage.
 - The GitHub repo README and About link already point to the homepage with "BJ's menu".
+
+## Logged 12 Dec 2026, 11:55 PKT
+
+| Platform | URL | Target | Link type | Status |
+|---|---|---|---|---|
+| Firefox AMO theme "Chocolate Chunk" | https://addons.mozilla.org/en-US/firefox/addon/chocolate-chunk-theme/ | https://bjsmenus.com/ (homepage + support fields) | Nofollow | Pending Review |
+| VS Code Marketplace "BJ's Meal Totaler" | https://marketplace.visualstudio.com/items?itemName=nbkdevs.bjs-meal-totaler | https://bjsmenus.com/ (1.0.1) | Nofollow | Live |
+| Open VSX "BJ's Meal Totaler" | https://open-vsx.org/extension/nbkdevs/bjs-meal-totaler | https://bjsmenus.com/ (1.0.1) | – | Pending Review (upload returned 201; public API still 404; namespace nbkdevs unverified) |
+
+Sheet: Softrank rows 38–40 filled, and the three rows marked done in the Remaining plan tab (column G).
+
+Marketplace version check (curl, 11:55 PKT): the gallery API and the public listing page still report **1.0.0**. That listing links https://bjsmenus.com/tools/meal-builder/, an inner page. Version **1.0.1 is on the server**: the vspackage download for 1.0.1 returns 200, and inside it the homepage is https://bjsmenus.com/ and the README anchor is "BJ's restaurant menu". It is probably still being validated or propagated. Re-check later, and if 1.0.0 stays the public version, look in the publisher portal.
