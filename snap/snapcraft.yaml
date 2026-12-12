@@ -15,7 +15,7 @@ description: |
     bjs-meal-totaler search pizookie
 
   Unofficial; not affiliated with BJ's Restaurants, Inc.
-website: https://bjsmenus.com/nutrition/
+website: https://bjsmenus.com/
 source-code: https://github.com/nbkdevs/bjs-menu
 issues: https://github.com/nbkdevs/bjs-menu/issues
 license: MIT

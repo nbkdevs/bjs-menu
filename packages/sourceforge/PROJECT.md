@@ -20,7 +20,7 @@ Offline BJ's Restaurant meal builder with nutrition totals
 
 BJ's Menu Nutrition totals the calories, protein, carbs, fat and sodium of a BJ's Restaurant & Brewhouse meal without a network connection. Pick a main, sides, drinks and desserts with quantities and see meal totals, the allergens in the meal, and which items have no published value (those totals are marked "+" instead of being silently low). Filter the 183-item menu by maximum calories, minimum protein, maximum sodium and allergens.
 
-It ships as an Android app (BJ's Meal Builder), a browser page, a Docker image and libraries with a CLI for npm, PyPI, crates.io, pub.dev, NuGet, RubyGems and Packagist. Prices, photos and every item's full nutrition are on the [BJ's Menu Guide](https://bjsmenus.com/) site.
+It ships as an Android app (BJ's Meal Builder), a browser page, a Docker image and libraries with a CLI for npm, PyPI, crates.io, pub.dev, NuGet, RubyGems and Packagist. Prices, photos and every item's full nutrition are on the [BJ's menu with prices](https://bjsmenus.com/) site.
 
 Unofficial; not affiliated with BJ's Restaurants, Inc.
 

@@ -9,7 +9,7 @@ js = json.dumps(slim, separators=(',', ':'), ensure_ascii=False).replace('</', '
 def build(title, h1, footer):
     return tpl.replace('__TITLE__', title).replace('__H1__', h1).replace('__FOOTER__', footer).replace('__DATA__', js)
 html_footer = ('Unofficial; not affiliated with BJ\'s Restaurants, Inc. Nutrition figures as published (menu data ' + data['updated'] +
-               '). Full menu with prices and allergen notes: <a href="https://bjsmenus.com/blog/bjs-gluten-free-menu/">BJ\'s gluten free menu</a>.')
+               '). Full menu with prices and allergen notes: <a href="https://bjsmenus.com/">BJ\'s menu with prices</a>.')
 open(os.path.join(R, 'html/macro-goal-meal-finder.html'), 'w', encoding='utf8').write(
     build("Macro Goal Meal Finder for BJ's Restaurant (offline)", "Macro Goal Meal Finder", html_footer))
 os.makedirs(os.path.join(R, 'vscode/media'), exist_ok=True)

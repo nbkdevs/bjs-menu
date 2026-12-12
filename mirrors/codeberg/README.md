@@ -2,7 +2,7 @@
 
 Mirror of [github.com/nbkdevs/bjs-menu](https://github.com/nbkdevs/bjs-menu) on Codeberg. Unofficial tools that total the calories, protein, carbs, fat and sodium of a BJ's Restaurant & Brewhouse meal from the restaurant's published figures. Items with no published value are flagged with "+", never counted as zero.
 
-Every item's calories, macros and allergens are listed in the [BJ's nutrition guide](https://bjsmenus.com/nutrition/).
+Every item's calories, macros and allergens are listed in the [BJ's menu with prices](https://bjsmenus.com/).
 
 ## What is in this repo
 

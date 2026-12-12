@@ -1,8 +1,11 @@
 # PitchWall
+
+> **Link rule (Nazzal, 12 Dec 2026, 11:40 PKT):** every site link goes to the homepage https://bjsmenus.com/ only (no inner pages). The main anchor "BJ's menu" is only for high-authority dofollow spots; everywhere else use the naked URL or a related keyword ("BJ's restaurant menu", "BJ's menu with prices", "BJ's Brewhouse menu", "bjsmenus.com").
+
 Start: https://pitchwall.co/submit (sign in with Google nbkdevs)
 
 - **Product name:** BJ's Menu Nutrition
-- **Website:** https://bjsmenus.com/nutrition/
+- **Website:** https://bjsmenus.com/ (homepage only; the URL field shows the naked URL)
 - **Tagline:** Calories, macros and allergens for every BJ's Restaurant item
 - **Description:** A searchable nutrition guide to the BJ's Restaurant & Brewhouse menu, covering calories, protein, carbs, fat, sodium and listed allergens, plus a meal builder that totals a whole order and flags items with no published value. Free and unofficial.
 - **Category:** Health & Fitness · **Logo:** logo-240x240.png · **Screenshots:** gallery-1-1270x760.png, screenshot-1920x1080.png

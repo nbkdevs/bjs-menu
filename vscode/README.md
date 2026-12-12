@@ -24,6 +24,6 @@ No network requests, no telemetry, no account. All data ships inside the extensi
 
 ## Links
 
-Prices, photos and the full menu: [BJ's meal builder](https://bjsmenus.com/tools/meal-builder/). Source and issues: [github.com/nbkdevs/bjs-menu](https://github.com/nbkdevs/bjs-menu).
+Prices, photos and the full menu: [BJ's restaurant menu](https://bjsmenus.com/). Source and issues: [github.com/nbkdevs/bjs-menu](https://github.com/nbkdevs/bjs-menu).
 
 Unofficial; not affiliated with, endorsed by or sponsored by BJ's Restaurants, Inc. Nutrition figures as published by the restaurant (menu data 2026-10-30).

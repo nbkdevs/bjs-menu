@@ -2,7 +2,7 @@
 
 Mirror of [github.com/nbkdevs/bjs-menu](https://github.com/nbkdevs/bjs-menu) on Bitbucket. Unofficial tools that total the calories, protein, carbs, fat and sodium of a BJ's Restaurant & Brewhouse meal from the restaurant's published figures. Items with no published value are flagged with "+", never counted as zero.
 
-Compare any two menu items side by side with the [BJ's menu compare tool](https://bjsmenus.com/tools/compare/).
+Compare any two menu items side by side with the [BJ's restaurant menu](https://bjsmenus.com/).
 
 ## What is in this repo
 

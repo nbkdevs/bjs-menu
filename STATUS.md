@@ -198,3 +198,36 @@ Assets attached to the release: macro-goal-meal-finder.html, bjs-meal-totaler-1.
 `git -c credential.helper= -c 'credential.helper=!f(){ echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f' push origin main`
 
 Also added: PRIVACY.md (covers the extension, HTML, snap and theme), tools/build_finder.py, tools/cdp.mjs (headless screenshots/tests), tools/make_chocolate_chunk_theme.py, and the README "Elsewhere" section.
+
+## Link rule: homepage only (Nazzal, 12 Dec 2026, 11:40 PKT)
+
+All remaining and in-progress links point to the homepage https://bjsmenus.com/ only. The priority is ranking for "BJ's menu" and similar keywords. The main anchor "BJ's menu" goes only on high-authority dofollow spots; everywhere else gets the naked URL or a related keyword.
+
+| Platform | Target | Anchor / link form | Link type (sheet) |
+|---|---|---|---|
+| VS Code Marketplace | https://bjsmenus.com/ | homepage field + README "BJ's restaurant menu" | Nofollow (90/92) |
+| Open VSX | https://bjsmenus.com/ | homepage field + README "BJ's Brewhouse menu" | – |
+| Firefox AMO theme | https://bjsmenus.com/ | homepage + support fields | Nofollow |
+| GitLab mirror | https://bjsmenus.com/ | naked URL | Nofollow |
+| Bitbucket mirror | https://bjsmenus.com/ | BJ's restaurant menu | Nofollow |
+| Codeberg mirror | https://bjsmenus.com/ | BJ's menu with prices | Nofollow |
+| SourceForge | https://bjsmenus.com/ | BJ's menu with prices | Nofollow |
+| Snap / Snap Updates | https://bjsmenus.com/ | website field (naked URL) | Dofollow, low DA 45 |
+| Product Hunt, Peerlist, Launching Next, PitchWall, TinyLaunch | https://bjsmenus.com/ | naked URL | Nofollow / unknown |
+| Indie Hackers | https://bjsmenus.com/ | bjsmenus.com | Nofollow |
+| UI Comet | https://bjsmenus.com/ | BJ's restaurant menu | Dofollow, low DA 12 |
+| Amazon website field | https://bjsmenus.com/ | website field (naked URL) | Dofollow |
+| HTML file (GitHub release) | https://bjsmenus.com/ | BJ's menu with prices | Nofollow |
+
+Changes made:
+- Kits in submit-kits/ rewritten. The rule note is at the top of each kit, and the table in submit-kits/README.md is updated.
+- mirrors/bitbucket and mirrors/codeberg READMEs retargeted. snap/snapcraft.yaml website changed to the homepage. SourceForge PROJECT.md anchor is now "BJ's menu with prices".
+- VS Code extension bumped to 1.0.1: homepage https://bjsmenus.com/. vscode/release/bjs-meal-totaler-1.0.1.vsix and vscode/release/bjs-meal-totaler-1.0.1-openvsx.vsix both package cleanly.
+- HTML finder footer link retargeted (tools/build_finder.py). Release finder-v1.0.0 notes edited through the API. The assets macro-goal-meal-finder.html and bjs-menu-tools-1.0.0.zip were replaced, and bjs-meal-totaler-1.0.1.vsix was added. Verified live: "BJ's menu with prices" → https://bjsmenus.com/ (nofollow).
+
+Live-row audit (32 rows), checked 12 Dec 2026:
+- Every live row links to the homepage https://bjsmenus.com/, except the ones below. No registry patch was needed.
+- Context7 https://context7.com/llmstxt/bjsmenus_llms_txt links to https://bjsmenus.com/llms.txt. That is the library's source file, not a page. Changing it would mean re-registering the library against the homepage, which needs the browser. Low DA (37/75).
+- Edge privacy URL is https://bjsmenus.com/privacy-policy/ (standing rule: Edge only shows the privacy link).
+- Amazon shows only the privacy link. The website field is still not set, and the kit sets it to the homepage.
+- The GitHub repo README and About link already point to the homepage with "BJ's menu".
