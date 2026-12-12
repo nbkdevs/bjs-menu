@@ -128,3 +128,47 @@ Nazzal's rule: log only ONE link per domain. The list above was trimmed to one p
 - Description has no URL (Nazzal's rule). Privacy URL https://bjsmenus.com/privacy-policy/.
 - **Gap:** the support website field was left on the account default, so https://bjsmenus.com/ isn't in it yet. Fix by editing the listing once it is live.
 - Status: Pending Review.
+
+## Audit 12 Dec 2026 (PKT): softrank link inventory
+
+Tracking sheet (NEW, created 12 Dec 2026): https://docs.google.com/spreadsheets/d/13e_1k6AgD6kLWRuacViPz6Zpo1VToPCR2hhxoVjIjh4 (tabs: Softrank, Remaining plan, Dead & issues). Platform list, DA, DR and link types copied from the Massar and Bellevue Kitchen sheets. The earlier note that no BJ's sheet existed still holds: Drive had none.
+
+Verified 12 Dec 2026 with curl/API (live = page loads and links to bjsmenus.com):
+
+| Platform | URL | Result | Link type |
+|---|---|---|---|
+| GitHub | https://github.com/nbkdevs/bjs-menu | live, README + About website link | nofollow |
+| npm | https://www.npmjs.com/package/bjs-menu-nutrition | live (registry API, homepage bjsmenus.com) | nofollow |
+| PyPI | https://pypi.org/project/bjs-menu-nutrition/ | live (API: Homepage/Documentation) | nofollow |
+| crates.io | https://crates.io/crates/bjs-menu-nutrition | live (API homepage) | dofollow (sidebar) |
+| docs.rs | https://docs.rs/bjs-menu-nutrition/latest/bjs_menu_nutrition/index.html | live, link no rel | dofollow |
+| pub.dev | https://pub.dev/packages/bjs_menu_nutrition | live, rel=ugc | nofollow |
+| NuGet | https://www.nuget.org/packages/BjsMenu.Nutrition | live, nofollow | nofollow |
+| RubyGems | https://rubygems.org/gems/bjs_menu_nutrition | live, nofollow | nofollow |
+| Packagist | https://packagist.org/packages/bjsmenus/bjs-menu-nutrition | live, nofollow | nofollow |
+| Docker Hub | https://hub.docker.com/r/iamnazzal/bjs-menu-nutrition | live, no nofollow | dofollow |
+| HF Space | https://huggingface.co/spaces/iamnazzal/bjs-meal-builder | live, RUNNING, README anchor | nofollow |
+| ClawHub | https://clawhub.ai/nbkdevs/restaurant-meal-nutrition-planner | live, link no rel | dofollow |
+| PyPI Stats | https://pypistats.org/packages/bjs-menu-nutrition | live, link no rel | dofollow |
+| Libraries.io | https://libraries.io/pypi/bjs-menu-nutrition | logged live 4 Nov; curl 403 today | nofollow |
+| npm.io | https://npm.io/package/bjs-menu-nutrition | live, link no nofollow | dofollow |
+| jsDelivr | https://www.jsdelivr.com/package/npm/bjs-menu-nutrition | live, rel nofollow | nofollow |
+| RubyDoc.info | https://www.rubydoc.info/gems/bjs_menu_nutrition | live, link no rel | dofollow |
+| Context7 | https://context7.com/llmstxt/bjsmenus_llms_txt | live, links https://bjsmenus.com/llms.txt | dofollow |
+| Chrome Web Store theme | https://chromewebstore.google.com/detail/peach-facet-collage/ejpjgpldgjacfpnebempdmeajfnlmaim | live, shows bjsmenus.com | nofollow |
+| Edge Add-ons | https://microsoftedge.microsoft.com/addons/detail/gffohanbnhkaccpkheammaojgoekmjjb | live, privacy URL https://bjsmenus.com/privacy-policy/ | dofollow (sheet convention) |
+| Firefox AMO | https://addons.mozilla.org/en-US/firefox/addon/plateplan-meal-builder/ | public, homepage + support = bjsmenus.com | nofollow |
+| Amazon Appstore | https://www.amazon.com/dp/B0HM7JW9ZD (11 TLDs, all HTTP 200) | LIVE since 5 Nov 2026 (Amazon email). Page shows only the privacy link https://bjsmenus.com/privacy-policy/ | dofollow (rel noopener) |
+
+Counts: 32 sheet rows Live (22 distinct items, Amazon counted per TLD), 0 pending, 20 empty rows for remaining platforms.
+
+Dead / problems:
+- Smithery skill: 404 since the 31 Oct shutdown. Left out of the new sheet.
+- SourceForge project bjs-menu-nutrition: 404, never created.
+- Product Hunt: no launch found (draft only).
+- **Amazon website field is NOT set.** The live page has no developer website link, only the privacy policy link. Massar's Amazon page does show its site link. Needs an edit in the Amazon developer console (Nazzal's OK first).
+- piwheels page has no bjsmenus.com link, so not logged. Socket.dev, lib.rs and Libraries.io are bot-blocked from the box.
+- Context7: library "BJ's Menu Guide" added 3 Nov 2026 (Context7 email).
+- GitLab, Codeberg and Bitbucket: no bjs-menu repo yet.
+
+Remaining platforms and proposed assets are in the sheet tab "Remaining plan" (target pages vary: /, /nutrition/, /tools/meal-builder/, /tools/compare/, /blog/bjs-gluten-free-menu/, /blog/bjs-pizookie-flavors-ranked/).
