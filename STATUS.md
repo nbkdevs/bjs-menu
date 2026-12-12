@@ -252,3 +252,9 @@ Marketplace version check (curl, 11:55 PKT): the gallery API and the public list
 | 35 | Bitbucket mirror | https://bitbucket.org/nbkdevs/bjs-menu | README anchor "BJ's restaurant menu" + Website field, both https://bjsmenus.com/ | Nofollow | Live (verified public via the Bitbucket API) |
 | 46 | Product Hunt | https://www.producthunt.com/products/bj-s-meal-builder | primary website https://bjsmenus.com/ | Nofollow | Live (scheduled launch Dec 12, 2026, 12:01am PT). curl got 403, so not re-verified |
 | 23 | Amazon Appstore (.com) | https://www.amazon.com/dp/B0HM7JW9ZD | website field https://bjsmenus.com/ | Dofollow | Note added: website field edit submitted, Pending. The live page (amazon.ca) still shows only the privacy link |
+
+## Logged 12 Dec 2026, 12:10 PKT: Peerlist
+
+| Sheet row | Platform | URL | Target | Link type | Status |
+|---|---|---|---|---|---|
+| 47 | Peerlist | https://peerlist.io/nbkdevs/project/bjs-meal-builder | Project URL https://bjsmenus.com/ (the "Visit" button links to https://bjsmenus.com/?ref=peerlist&utm_source=peerlist) | Nofollow (rel="noopener noreferrer nofollow ugc", checked with curl) | Live |
