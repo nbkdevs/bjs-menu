@@ -1,0 +1,47 @@
+{
+  "manifest_version": 2,
+  "name": "Chocolate Chunk",
+  "version": "1.0.0",
+  "description": "A warm dark theme: cocoa frame, cookie-dough tabs and a chocolate-chunk header.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chocolate-chunk@nbkdevs",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "theme": {
+    "images": {
+      "theme_frame": "images/header.png"
+    },
+    "colors": {
+      "frame": "rgb(43, 29, 20)",
+      "frame_inactive": "rgb(52, 37, 27)",
+      "tab_background_text": "rgb(236, 214, 186)",
+      "tab_text": "rgb(43, 29, 20)",
+      "tab_selected": "rgb(233, 205, 164)",
+      "tab_line": "rgb(163, 48, 31)",
+      "tab_loading": "rgb(163, 48, 31)",
+      "toolbar": "rgb(233, 205, 164)",
+      "toolbar_text": "rgb(43, 29, 20)",
+      "icons": "rgb(74, 46, 28)",
+      "bookmark_text": "rgb(60, 38, 24)",
+      "toolbar_field": "rgb(250, 240, 225)",
+      "toolbar_field_text": "rgb(43, 29, 20)",
+      "toolbar_field_border": "rgb(190, 150, 105)",
+      "toolbar_field_focus": "rgb(255, 250, 242)",
+      "toolbar_field_text_focus": "rgb(43, 29, 20)",
+      "toolbar_field_border_focus": "rgb(163, 48, 31)",
+      "popup": "rgb(250, 240, 225)",
+      "popup_text": "rgb(43, 29, 20)",
+      "ntp_background": "rgb(43, 29, 20)",
+      "ntp_text": "rgb(236, 214, 186)",
+      "sidebar": "rgb(250, 240, 225)",
+      "sidebar_text": "rgb(43, 29, 20)"
+    }
+  }
+}

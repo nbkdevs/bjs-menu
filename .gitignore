@@ -83,3 +83,4 @@ packages/crates/Cargo.lock
 *.gem
 *.nupkg
 *.snupkg
+/releases/sourceforge/*.apk

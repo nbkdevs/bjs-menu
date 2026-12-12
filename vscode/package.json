@@ -1,0 +1,66 @@
+{
+  "name": "bjs-meal-totaler",
+  "displayName": "BJ's Meal Totaler",
+  "publisher": "nbkdevs",
+  "version": "1.0.0",
+  "description": "Offline BJ's Restaurant meal totaler for VS Code: filter 183 menu items by calories, protein, sodium and allergens, build a meal and see live calorie, protein, carb, fat and sodium totals. Missing values are flagged, never guessed.",
+  "icon": "media/icon.png",
+  "license": "MIT",
+  "homepage": "https://bjsmenus.com/tools/meal-builder/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nbkdevs/bjs-menu.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nbkdevs/bjs-menu/issues"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "nutrition",
+    "calories",
+    "meal planner",
+    "macros",
+    "restaurant",
+    "bjs",
+    "allergens",
+    "protein"
+  ],
+  "galleryBanner": {
+    "color": "#2b1d14",
+    "theme": "dark"
+  },
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bjsMealTotaler",
+          "title": "BJ's Meal Totaler",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "bjsMealTotaler": [
+        {
+          "type": "webview",
+          "id": "bjsMealTotaler.view",
+          "name": "Meal Totaler"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "bjsMealTotaler.open",
+        "title": "Open Meal Totaler in Editor",
+        "category": "BJ's Meal Totaler"
+      }
+    ]
+  }
+}

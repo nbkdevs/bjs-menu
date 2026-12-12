@@ -1,0 +1,34 @@
+name: bjs-meal-totaler
+base: core22
+version: '1.0.0'
+summary: Offline BJ's Restaurant meal nutrition totals from the terminal
+description: |
+  bjs-meal-totaler totals the calories, protein, carbs, fat and sodium of a
+  BJ's Restaurant & Brewhouse meal without a network connection. It bundles
+  183 menu items, flags any item with no published value instead of counting
+  it as zero, lists the meal's allergens, and filters the menu by maximum
+  calories, minimum protein, maximum sodium and allergens.
+
+  Examples:
+    bjs-meal-totaler total "2x Avocado Egg Rolls" "Prime Rib"
+    bjs-meal-totaler filter --max-cal 700 --min-protein 30 --without Wheat
+    bjs-meal-totaler search pizookie
+
+  Unofficial; not affiliated with BJ's Restaurants, Inc.
+website: https://bjsmenus.com/nutrition/
+source-code: https://github.com/nbkdevs/bjs-menu
+issues: https://github.com/nbkdevs/bjs-menu/issues
+license: MIT
+grade: stable
+confinement: strict
+
+apps:
+  bjs-meal-totaler:
+    command: bin/node $SNAP/lib/node_modules/bjs-menu-nutrition/bin/cli.js
+
+parts:
+  totaler:
+    plugin: npm
+    source: packages/npm
+    npm-include-node: true
+    npm-node-version: "20.18.1"

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--ink:#2b1d14;--muted:#7a6656;--accent:#a3301f;--accent2:#e8a33d;--line:#eadfd3;--ok:#2f7d4f}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1612;--card:#2a201a;--ink:#f4ebe2;--muted:#bba796;--line:#3d3027;--accent:#e2654f;--accent2:#f0b453}}
+body.vscode-dark{--bg:var(--vscode-editor-background,#1e1e1e);--card:var(--vscode-sideBar-background,#252526);--ink:var(--vscode-foreground,#ddd);--muted:var(--vscode-descriptionForeground,#999);--line:var(--vscode-panel-border,#444);--accent:#e2654f}
+body.vscode-light{--bg:var(--vscode-editor-background,#fff);--card:var(--vscode-sideBar-background,#f3f3f3);--ink:var(--vscode-foreground,#222);--muted:var(--vscode-descriptionForeground,#666);--line:var(--vscode-panel-border,#ddd)}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 16px 6px}
+h1{font-size:19px;margin:0 0 2px}
+.sub{color:var(--muted);font-size:12.5px;margin:0}
+main{display:grid;grid-template-columns:minmax(260px,330px) 1fr;gap:14px;padding:10px 16px 16px}
+.narrow main{grid-template-columns:1fr}
+@media (max-width:760px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:0 0 8px}
+label{display:block;font-size:12.5px;margin:8px 0 3px;color:var(--muted)}
+input[type=number],input[type=search],select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:flex;gap:8px}.row>div{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;cursor:pointer;user-select:none;background:var(--bg)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+button{font:inherit;cursor:pointer;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:5px 9px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.list{display:flex;flex-direction:column;gap:6px;max-height:520px;overflow:auto}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:var(--card)}
+.item .n{flex:1;min-width:0}.item .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .m{font-size:12px;color:var(--muted)}
+.count{color:var(--muted);font-size:12.5px;margin:0 0 6px}
+.tot{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0}
+.tot div{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center}
+.tot b{display:block;font-size:15px}.tot span{font-size:11px;color:var(--muted)}
+.over b{color:var(--accent)}.good b{color:var(--ok)}
+.meal li{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.meal ul{list-style:none;margin:0;padding:0}
+.note{font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;gap:4px}.qty button{padding:1px 7px}
+footer{padding:4px 16px 16px;font-size:12px;color:var(--muted)}
+footer a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+<h1>__H1__</h1>
+<p class="sub">Set a calorie, protein and sodium goal, skip allergens, and build a meal from items that fit. Totals never guess: items without a published value are flagged.</p>
+</header>
+<main>
+<section class="card" aria-label="Goals">
+<h2>Goals</h2>
+<div class="presets">
+<button data-p="light">Under 700 cal</button><button data-p="protein">High protein</button><button data-p="sodium">Lower sodium</button><button data-p="reset">Reset</button>
+</div>
+<div class="row"><div><label for="maxCal">Max calories / item</label><input id="maxCal" type="number" min="0" step="50" placeholder="any"></div>
+<div><label for="minProtein">Min protein (g)</label><input id="minProtein" type="number" min="0" step="5" placeholder="any"></div></div>
+<div class="row"><div><label for="maxSodium">Max sodium (mg)</label><input id="maxSodium" type="number" min="0" step="100" placeholder="any"></div>
+<div><label for="role">Course</label><select id="role"><option value="">All</option><option value="main">Mains</option><option value="side">Sides</option><option value="dessert">Desserts</option><option value="drink">Drinks</option></select></div></div>
+<label>Leave out allergens (unknown allergen info is hidden too)</label>
+<div class="chips" id="allergens"></div>
+<label for="q">Search</label><input id="q" type="search" placeholder="e.g. salmon, pizookie">
+<label for="sort">Sort by</label><select id="sort"><option value="ratio">Protein per 100 cal</option><option value="cal">Calories (low first)</option><option value="protein">Protein (high first)</option><option value="sodium">Sodium (low first)</option><option value="name">Name</option></select>
+<h2 style="margin-top:14px">Meal goal</h2>
+<div class="row"><div><label for="gCal">Meal calories</label><input id="gCal" type="number" min="0" step="50" value="900"></div><div><label for="gPro">Meal protein (g)</label><input id="gPro" type="number" min="0" step="5" value="40"></div></div>
+</section>
+<section>
+<div class="card" aria-label="Your meal" style="margin-bottom:12px">
+<h2>Your meal</h2>
+<div class="tot" id="tot"></div>
+<div id="goal" class="note"></div>
+<div class="meal"><ul id="meal"></ul></div>
+<p class="note" id="allg"></p>
+<button id="clear">Clear meal</button> <button id="copy">Copy summary</button>
+</div>
+<div class="card" aria-label="Matching items">
+<h2>Matching items</h2>
+<p class="count" id="count"></p>
+<div class="list" id="list"></div>
+</div>
+</section>
+</main>
+<footer>__FOOTER__</footer>
+<script>
+const DATA = __DATA__;
+const ITEMS = DATA.items;
+const NUT = [["cal","Calories","cal"],["protein","Protein","g"],["carbs","Carbs","g"],["fat","Fat","g"],["sodium","Sodium","mg"]];
+const ALL = [...new Set(ITEMS.flatMap(i => i.allergens || []))].sort();
+const $ = id => document.getElementById(id);
+const st = { without: new Set(), meal: new Map() };
+try { const s = JSON.parse(localStorage.getItem("mgmf") || "{}"); (s.without||[]).forEach(a=>st.without.add(a)); (s.meal||[]).forEach(([id,q])=>st.meal.set(id,q)); } catch(e) {}
+const save = () => { try { localStorage.setItem("mgmf", JSON.stringify({without:[...st.without], meal:[...st.meal]})); } catch(e) {} };
+const num = id => { const v = $(id).value; return v === "" ? null : Number(v); };
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function chips(){ $("allergens").innerHTML = ALL.map(a => '<span class="chip'+(st.without.has(a)?' on':'')+'" data-a="'+esc(a)+'">'+esc(a)+'</span>').join(""); }
+function matches(){
+  const maxCal=num("maxCal"),minP=num("minProtein"),maxS=num("maxSodium"),role=$("role").value,q=$("q").value.trim().toLowerCase();
+  let r = ITEMS.filter(i => {
+    if (i.cal == null || i.perSlice) return false;
+    if (role && i.role !== role) return false;
+    if (maxCal != null && i.cal > maxCal) return false;
+    if (minP != null && (i.protein == null || i.protein < minP)) return false;
+    if (maxS != null && (i.sodium == null || i.sodium > maxS)) return false;
+    if (st.without.size) { if (i.allergens == null) return false; if (i.allergens.some(a => st.without.has(a))) return false; }
+    if (q && !q.split(/\s+/).every(w => i.name.toLowerCase().includes(w))) return false;
+    return true; });
+  const s = $("sort").value;
+  const key = { ratio: i => -((i.protein||0)/Math.max(i.cal,1)), cal: i => i.cal, protein: i => -(i.protein||0), sodium: i => i.sodium==null?1e9:i.sodium, name: i => i.name };
+  r.sort((a,b) => { const x=key[s](a), y=key[s](b); return x<y?-1:x>y?1:0; });
+  return r;
+}
+function renderList(){
+  const r = matches();
+  $("count").textContent = r.length + " of " + ITEMS.filter(i=>i.cal!=null&&!i.perSlice).length + " items with published calories fit your goals";
+  $("list").innerHTML = r.slice(0,150).map(i => '<div class="item"><div class="n"><div class="t">'+esc(i.name)+'</div><div class="m">'+fmt(i.cal)+' cal · '+(i.protein==null?'?':fmt(i.protein))+' g protein · '+(i.sodium==null?'?':fmt(i.sodium))+' mg sodium · '+esc(i.category)+'</div></div><button class="primary" data-add="'+i.id+'">Add</button></div>').join("") || '<p class="note">Nothing fits. Loosen a goal or remove an allergen filter.</p>';
+}
+function totals(){
+  const lines = [...st.meal].map(([id,q]) => ({ item: ITEMS.find(i=>i.id===id), q })).filter(l=>l.item);
+  const t = {}; for (const [k] of NUT) { t[k]={sum:0,missing:[]}; for (const {item,q} of lines) { const v=item[k]; if (v==null||item.perSlice) t[k].missing.push(item.name); else t[k].sum+=v*q; } }
+  return { lines, t };
+}
+function renderMeal(){
+  const { lines, t } = totals();
+  const gC=num("gCal"), gP=num("gPro");
+  $("tot").innerHTML = NUT.map(([k,l,u]) => { let cls=""; if(lines.length&&k==="cal"&&gC!=null) cls=t.cal.sum>gC?"over":"good"; if(lines.length&&k==="protein"&&gP!=null) cls=t.protein.sum>=gP?"good":"over";
+    return '<div class="'+cls+'"><b>'+(lines.length?fmt(t[k].sum)+(t[k].missing.length?'+':''):'0')+'</b><span>'+l+' ('+u+')</span></div>'; }).join("");
+  $("meal").innerHTML = lines.map(({item,q}) => '<li><span>'+esc(item.name)+'</span><span class="qty"><button data-dec="'+item.id+'" aria-label="less">−</button>'+q+'<button data-inc="'+item.id+'" aria-label="more">+</button></span></li>').join("") || '<li class="note">Add items from the list below.</li>';
+  const miss = [...new Set(NUT.flatMap(([k]) => t[k].missing))];
+  let g = "";
+  if (lines.length) {
+    if (gC!=null) g += t.cal.sum>gC ? fmt(t.cal.sum-gC)+" cal over your meal goal. " : fmt(gC-t.cal.sum)+" cal left. ";
+    if (gP!=null) g += t.protein.sum>=gP ? "Protein goal met." : fmt(gP-t.protein.sum)+" g protein to go.";
+    if (miss.length) g += " “+” = partial total, no published value for: "+miss.join(", ")+".";
+  }
+  $("goal").textContent = g;
+  const al = new Set(), unk=[]; lines.forEach(({item}) => item.allergens==null?unk.push(item.name):item.allergens.forEach(a=>al.add(a)));
+  $("allg").textContent = lines.length ? "Allergens listed: "+([...al].sort().join(", ")||"none")+(unk.length?" · No allergen data: "+unk.join(", "):"") : "";
+}
+function all(){ chips(); renderList(); renderMeal(); save(); }
+document.addEventListener("click", e => {
+  const a=e.target.closest("[data-a]"); if(a){ const v=a.dataset.a; st.without.has(v)?st.without.delete(v):st.without.add(v); all(); return; }
+  const add=e.target.closest("[data-add]"); if(add){ const id=add.dataset.add; st.meal.set(id,Math.min(99,(st.meal.get(id)||0)+1)); renderMeal(); save(); return; }
+  const inc=e.target.closest("[data-inc]"); if(inc){ const id=inc.dataset.inc; st.meal.set(id,Math.min(99,st.meal.get(id)+1)); renderMeal(); save(); return; }
+  const dec=e.target.closest("[data-dec]"); if(dec){ const id=dec.dataset.dec, q=st.meal.get(id)-1; q<1?st.meal.delete(id):st.meal.set(id,q); renderMeal(); save(); return; }
+  const p=e.target.closest("[data-p]"); if(p){ const v=p.dataset.p; $("maxCal").value=v==="light"?700:""; $("minProtein").value=v==="protein"?40:""; $("maxSodium").value=v==="sodium"?1500:""; if(v==="reset"){ st.without.clear(); $("q").value=""; $("role").value=""; } all(); }
+});
+["maxCal","minProtein","maxSodium","role","q","sort"].forEach(id => $(id).addEventListener("input", renderList));
+["gCal","gPro"].forEach(id => $(id).addEventListener("input", renderMeal));
+$("clear").onclick = () => { st.meal.clear(); renderMeal(); save(); };
+$("copy").onclick = () => { const { lines, t } = totals(); const txt = lines.map(({item,q})=>q+"x "+item.name).join("\n")+"\n"+NUT.map(([k,l,u])=>l+": "+fmt(t[k].sum)+(t[k].missing.length?"+":"")+" "+u).join("\n"); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy summary",1500);}).catch(()=>{}); };
+if (window.innerWidth < 600) document.body.classList.add("narrow");
+all();
+</script>
+</body>
+</html>

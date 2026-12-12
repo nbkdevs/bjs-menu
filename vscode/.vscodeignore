@@ -1,0 +1,5 @@
+README.openvsx.md
+release/**
+images/raw/**
+test/**
+*.vsix
