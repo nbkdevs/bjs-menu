@@ -243,3 +243,12 @@ Live-row audit (32 rows), checked 12 Dec 2026:
 Sheet: Softrank rows 38–40 filled, and the three rows marked done in the Remaining plan tab (column G).
 
 Marketplace version check (curl, 11:55 PKT): the gallery API and the public listing page still report **1.0.0**. That listing links https://bjsmenus.com/tools/meal-builder/, an inner page. Version **1.0.1 is on the server**: the vspackage download for 1.0.1 returns 200, and inside it the homepage is https://bjsmenus.com/ and the README anchor is "BJ's restaurant menu". It is probably still being validated or propagated. Re-check later, and if 1.0.0 stays the public version, look in the publisher portal.
+
+## Logged 12 Dec 2026, 12:10 PKT
+
+| Sheet row | Platform | URL | Target / anchor | Link type | Status |
+|---|---|---|---|---|---|
+| 34 | GitLab mirror | https://gitlab.com/nbkdevs/bjs-menu | bare URL https://bjsmenus.com/ in the README | Nofollow | Live (verified public via the GitLab API) |
+| 35 | Bitbucket mirror | https://bitbucket.org/nbkdevs/bjs-menu | README anchor "BJ's restaurant menu" + Website field, both https://bjsmenus.com/ | Nofollow | Live (verified public via the Bitbucket API) |
+| 46 | Product Hunt | https://www.producthunt.com/products/bj-s-meal-builder | primary website https://bjsmenus.com/ | Nofollow | Live (scheduled launch Dec 12, 2026, 12:01am PT). curl got 403, so not re-verified |
+| 23 | Amazon Appstore (.com) | https://www.amazon.com/dp/B0HM7JW9ZD | website field https://bjsmenus.com/ | Dofollow | Note added: website field edit submitted, Pending. The live page (amazon.ca) still shows only the privacy link |
