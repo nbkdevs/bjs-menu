@@ -172,3 +172,29 @@ Dead / problems:
 - GitLab, Codeberg and Bitbucket: no bjs-menu repo yet.
 
 Remaining platforms and proposed assets are in the sheet tab "Remaining plan" (target pages vary: /, /nutrition/, /tools/meal-builder/, /tools/compare/, /blog/bjs-gluten-free-menu/, /blog/bjs-pizookie-flavors-ranked/).
+
+## Build + publish run, 12 Dec 2026 (PKT)
+
+Nazzal approved building and publishing the remaining links. The box has no browser, so everything that needs a browser sign-in has a ready kit in `submit-kits/` (see submit-kits/README.md).
+
+**Published (live):**
+| Platform | URL | Link | Type | Status |
+|---|---|---|---|---|
+| HTML file (GitHub release) | https://github.com/nbkdevs/bjs-menu/releases/tag/finder-v1.0.0 | "BJ's gluten free menu" → /blog/bjs-gluten-free-menu/ | Nofollow (rel=nofollow checked) | Live |
+
+Assets attached to the release: macro-goal-meal-finder.html, bjs-meal-totaler-1.0.0.vsix, bjs-menu-tools-1.0.0.zip.
+
+**Built and tested, waiting on browser submission:**
+- VS Code Marketplace: vscode/release/bjs-meal-totaler-1.0.0.vsix (homepage /tools/meal-builder/). Webview tested headless: 103 items, totals and copy bridge work, 0 JS errors. Kit: submit-kits/vscode-marketplace.md (no VSCE_PAT).
+- Open VSX: vscode/release/bjs-meal-totaler-1.0.0-openvsx.vsix (homepage /nutrition/). Kit: submit-kits/open-vsx.md (token + namespace nbkdevs needed).
+- Firefox AMO theme "Chocolate Chunk": themes/release/chocolate-chunk-firefox-1.0.0.zip (web-ext lint 0 errors). Kit: submit-kits/firefox-amo-theme.md.
+- GitLab / Bitbucket / Codeberg mirrors: mirrors/<host>/README.md. Kits: submit-kits/{gitlab,bitbucket,codeberg}.md (no tokens on the box).
+- SourceForge: releases/sourceforge/ (APK not in git + bjs-menu-tools-1.0.0.zip). Kit: submit-kits/sourceforge.md.
+- Snap bjs-meal-totaler: snap/snapcraft.yaml (no snapcraft/LXD/login on the box). Kit: submit-kits/snapcraft.md.
+- Launch sites: submit-kits/{product-hunt,peerlist,indie-hackers,launching-next,pitchwall,tinylaunch,ui-comet}.md. Graphics are in store-graphics/launch/ (logos 128/240/300/512, gallery 1270x760, 1280x800, 1920x1080, cover 1200x630).
+- Amazon website field: submit-kits/amazon-website-field.md.
+
+**Fixed:** the GitHub push now works with the GITHUB_TOKEN env var (scope repo, expires 2027-01-06 UTC). GH_TOKEN is invalid and makes gh fail. Push with:
+`git -c credential.helper= -c 'credential.helper=!f(){ echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f' push origin main`
+
+Also added: PRIVACY.md (covers the extension, HTML, snap and theme), tools/build_finder.py, tools/cdp.mjs (headless screenshots/tests), tools/make_chocolate_chunk_theme.py, and the README "Elsewhere" section.
